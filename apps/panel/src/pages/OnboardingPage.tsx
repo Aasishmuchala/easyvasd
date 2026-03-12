@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { trackEvent } from "../api/index.js";
 import { ProviderSetupForm } from "../components/ProviderSetupForm.js";
 import { ThemeToggle } from "../components/ThemeToggle.js";
-import { LangToggle } from "../components/LangToggle.js";
 
 function StepDot({ step, currentStep }: { step: number; currentStep: number }) {
   const isActive = step === currentStep;
@@ -25,11 +24,11 @@ export function OnboardingPage({
 }: {
   onComplete: () => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
-    trackEvent("onboarding.started", { language: i18n.language });
+    trackEvent("onboarding.started", { language: "en" });
   }, []);
 
   const panelSections = [
@@ -44,7 +43,6 @@ export function OnboardingPage({
     <div className="onboarding-page">
       <div className="onboarding-bottom-actions">
         <ThemeToggle />
-        <LangToggle />
       </div>
       <div className="onboarding-top-controls">
         <button
@@ -58,6 +56,20 @@ export function OnboardingPage({
       <div
         className={`onboarding-card ${currentStep === 0 ? "onboarding-card-wide" : "onboarding-card-narrow"}`}
       >
+        {currentStep === 0 && (
+          <div className="onboarding-hero">
+            <div className="onboarding-kicker">NYRA / Operator Console</div>
+            <h1 className="onboarding-hero-title">Connect OpenRouter and let NYRA choose a sharper cost-to-capability path.</h1>
+            <p className="onboarding-hero-copy">
+              Start with one clean connection, visible pricing, and a control room designed for daily operator work instead of provider sprawl.
+            </p>
+            <div className="onboarding-pill-row">
+              <span className="onboarding-pill">OpenRouter only</span>
+              <span className="onboarding-pill">English only</span>
+              <span className="onboarding-pill">Cost-aware model picks</span>
+            </div>
+          </div>
+        )}
         {/* Step indicator */}
         <div className="onboarding-steps">
           <StepDot step={0} currentStep={currentStep} />

@@ -100,8 +100,8 @@ if (!gotTheLock) {
   let killedStale = false;
   try {
     if (process.platform === "win32") {
-      // On Windows, use WMIC to find EasyClaw.exe PIDs
-      const out = execSync('wmic process where "name=\'EasyClaw.exe\'" get ProcessId 2>nul', {
+      // On Windows, use WMIC to find the packaged app process.
+      const out = execSync('wmic process where "name=\'NYRA.exe\'" get ProcessId 2>nul', {
         encoding: "utf-8",
         timeout: 3000,
       }).trim();
@@ -118,7 +118,7 @@ if (!gotTheLock) {
       }
     } else {
       // On macOS/Linux, use pgrep
-      const out = execSync("pgrep -x EasyClaw 2>/dev/null || true", {
+      const out = execSync("pgrep -x NYRA 2>/dev/null || true", {
         encoding: "utf-8",
         timeout: 3000,
       }).trim();
@@ -197,13 +197,10 @@ app.whenReady().then(async () => {
   // Version mismatch: this is the OLD app launched while the installer is updating.
   // Show an informational dialog and exit — NSIS will launch the new app when done.
   if (_updateBlocked) {
-    const isZh = app.getLocale().startsWith("zh");
     dialog.showMessageBoxSync({
       type: "info",
-      title: "EasyClaw",
-      message: isZh
-        ? "EasyClaw 正在更新中，请等待安装完成后再打开。"
-        : "EasyClaw is being updated. Please wait for the installation to finish.",
+      title: "NYRA",
+      message: "NYRA is being updated. Please wait for the installation to finish.",
       buttons: ["OK"],
     });
     app.exit(0);
@@ -212,7 +209,7 @@ app.whenReady().then(async () => {
 
   Menu.setApplicationMenu(null);
   enableFileLogging();
-  log.info(`EasyClaw desktop starting (build: ${__BUILD_TIMESTAMP__})`);
+  log.info(`NYRA desktop starting (build: ${__BUILD_TIMESTAMP__})`);
 
   // Show dock icon immediately. LSUIElement=true in Info.plist hides it by default
   // (which also prevents child processes like the gateway from showing dock icons).
@@ -257,13 +254,9 @@ app.whenReady().then(async () => {
         type: "question",
         buttons: [locale === "zh" ? "使用现有数据" : "Use existing data", locale === "zh" ? "全新开始" : "Start fresh"],
         defaultId: 0,
-        title: "EasyClaw",
-        message: locale === "zh"
-          ? "检测到本地已安装的 OpenClaw"
-          : "Existing OpenClaw installation detected",
-        detail: locale === "zh"
-          ? `发现 ${standaloneDir} 中的 OpenClaw 数据（包括 Agent 记忆和文档）。\n是否让 EasyClaw 直接使用这些数据？`
-          : `Found OpenClaw data at ${standaloneDir} (including agent memory and documents).\nWould you like EasyClaw to use this existing data?`,
+        title: "NYRA",
+        message: "Existing OpenClaw installation detected",
+        detail: `Found OpenClaw data at ${standaloneDir} (including agent memory and documents).\nWould you like NYRA to use this existing data?`,
       });
       if (response === 0) {
         storage.settings.set("openclaw_state_dir_override", standaloneDir);
@@ -739,7 +732,7 @@ app.whenReady().then(async () => {
     );
   }
 
-  tray.setToolTip("EasyClaw");
+  tray.setToolTip("NYRA");
 
   // Windows/Linux: clicking the tray icon should show/hide the window.
   // macOS uses the context menu on click, so skip this handler there.
@@ -786,7 +779,7 @@ app.whenReady().then(async () => {
     width: isDev ? 1800 : 1200,
     height: 800,
     show: false,
-    title: "EasyClaw",
+    title: "NYRA",
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -1258,7 +1251,7 @@ app.whenReady().then(async () => {
     }
   }, 30_000);
 
-  log.info("EasyClaw desktop ready");
+  log.info("NYRA desktop ready");
 
   // Register full cleanup for auto-updater — defined here (after all timers)
   // so the closure has access to every dependency. The auto-updater calls this

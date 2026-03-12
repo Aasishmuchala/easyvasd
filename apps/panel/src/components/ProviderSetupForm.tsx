@@ -1,12 +1,8 @@
-import { SUBSCRIPTION_PROVIDER_IDS, API_PROVIDER_IDS, getProviderMeta } from "@easyclaw/core";
+import { getProviderMeta } from "@easyclaw/core";
 import type { LLMProvider } from "@easyclaw/core";
-import { ProviderSelect } from "./ProviderSelect.js";
-import { PricingTable, SubscriptionPricingTable } from "./PricingTable.js";
+import { PricingTable } from "./PricingTable.js";
 import { useProviderForm } from "./provider-setup/use-provider-form.js";
-import { LocalModelForm } from "./provider-setup/LocalModelForm.js";
 import { ApiKeyForm } from "./provider-setup/ApiKeyForm.js";
-import { OAuthProviderForm } from "./provider-setup/OAuthProviderForm.js";
-import { CustomProviderForm } from "./provider-setup/CustomProviderForm.js";
 
 
 export interface ProviderSetupFormProps {
@@ -36,10 +32,8 @@ export function ProviderSetupForm({
   variant = "card",
 }: ProviderSetupFormProps) {
   const form = useProviderForm(onSave);
-  const { t, tab, handleTabChange, provider, handleProviderChange, error, leftCardRef, leftHeight, pricingList, pricingLoading } = form;
-
-  const providerFilter = tab === "subscription" ? SUBSCRIPTION_PROVIDER_IDS : API_PROVIDER_IDS;
-  const isOAuth = !!getProviderMeta(provider as LLMProvider)?.oauth;
+  const { t, provider, error, leftCardRef, leftHeight, pricingList, pricingLoading } = form;
+  const providerMeta = getProviderMeta(provider as LLMProvider);
 
   return (
     <div className="page-two-col">
@@ -54,74 +48,22 @@ export function ProviderSetupForm({
           </div>
         )}
 
-        <div className="tab-bar">
-          <button
-            className={`tab-btn${tab === "subscription" ? " tab-btn-active" : ""}`}
-            onClick={() => handleTabChange("subscription")}
-          >
-            {t("providers.tabSubscription")}
-          </button>
-          <button
-            className={`tab-btn${tab === "api" ? " tab-btn-active" : ""}`}
-            onClick={() => handleTabChange("api")}
-          >
-            {t("providers.tabApi")}
-          </button>
-          <button
-            className={`tab-btn${tab === "local" ? " tab-btn-active" : ""}`}
-            onClick={() => handleTabChange("local")}
-          >
-            {t("providers.tabLocal")}
-          </button>
-          <button
-            className={`tab-btn${tab === "custom" ? " tab-btn-active" : ""}`}
-            onClick={() => handleTabChange("custom")}
-          >
-            {t("providers.tabCustom")}
-          </button>
+        <div className="provider-lockup">
+          <div className="provider-lockup-mark" aria-hidden="true">OR</div>
+          <div>
+            <div className="provider-lockup-title">{providerMeta?.label ?? provider}</div>
+            <div className="provider-lockup-copy">
+              {t("providers.openrouterOnlyBody")}
+            </div>
+          </div>
         </div>
 
-        {tab === "custom" ? (
-          <CustomProviderForm form={form} saveButtonLabel={saveButtonLabel} validatingLabel={validatingLabel} savingLabel={savingLabel} />
-        ) : tab === "local" ? (
-          <LocalModelForm form={form} saveButtonLabel={saveButtonLabel} savingLabel={savingLabel} />
-        ) : (
-        <>
-        <div className="mb-sm">
-          <div className="form-label text-secondary">{t("onboarding.providerLabel")}</div>
-          <ProviderSelect value={provider} onChange={handleProviderChange} providers={providerFilter} />
-        </div>
-
-        {isOAuth ? (
-          <OAuthProviderForm form={form} saveButtonLabel={saveButtonLabel} validatingLabel={validatingLabel} savingLabel={savingLabel} />
-        ) : (
-          <ApiKeyForm form={form} saveButtonLabel={saveButtonLabel} validatingLabel={validatingLabel} savingLabel={savingLabel} />
-        )}
-        </>
-        )}
+        <ApiKeyForm form={form} saveButtonLabel={saveButtonLabel} validatingLabel={validatingLabel} savingLabel={savingLabel} />
       </div>
 
       {/* Right: Pricing table / Local info / Custom info */}
       <div className="page-col-side" style={{ height: leftHeight }}>
-        {tab === "custom" ? (
-          <div className="info-box info-box-blue local-info-box">
-            <strong>{t("providers.customInfoTitle")}</strong>
-            <p className="local-info-body">
-              {t("providers.customInfoBody")}
-            </p>
-          </div>
-        ) : tab === "local" ? (
-          <div className="info-box info-box-blue local-info-box">
-            <strong>{t("providers.localInfoTitle")}</strong>
-            <p className="local-info-body">
-              {t("providers.localInfoBody")}
-            </p>
-          </div>
-        ) : tab === "subscription" ? (
-          <SubscriptionPricingTable provider={provider} pricingList={pricingList} loading={pricingLoading} />
-        ) : (
-          <PricingTable provider={provider} pricingList={pricingList} loading={pricingLoading} />
-        )}
+        <PricingTable provider={provider} pricingList={pricingList} loading={pricingLoading} />
       </div>
     </div>
   );

@@ -526,6 +526,40 @@ export const PROVIDERS: Record<RootProvider, ProviderMeta> = {
     url: "https://openrouter.ai/models",
     apiKeyUrl: "https://openrouter.ai/settings/keys",
     envVar: "OPENROUTER_API_KEY",
+    preferredModel: "openai/gpt-4.1-mini",
+    fallbackModels: [
+      {
+        provider: "openrouter",
+        modelId: "openai/gpt-4.1-mini",
+        displayName: "GPT-4.1 Mini",
+      },
+      {
+        provider: "openrouter",
+        modelId: "openai/gpt-4.1",
+        displayName: "GPT-4.1",
+      },
+      {
+        provider: "openrouter",
+        modelId: "openai/gpt-4o-mini",
+        displayName: "GPT-4o Mini",
+      },
+      {
+        provider: "openrouter",
+        modelId: "openai/gpt-4o",
+        displayName: "GPT-4o",
+        supportsVision: true,
+      },
+      {
+        provider: "openrouter",
+        modelId: "openai/gpt-5-mini",
+        displayName: "GPT-5 Mini",
+      },
+      {
+        provider: "openrouter",
+        modelId: "openai/gpt-5",
+        displayName: "GPT-5",
+      },
+    ],
   },
   minimax: {
     label: "MiniMax",
@@ -835,24 +869,16 @@ function getSupplementalModels(provider: LLMProvider): ModelConfig[] {
 
 /** Provider IDs that appear in the subscription tab (all nested plan IDs). */
 export const SUBSCRIPTION_PROVIDER_IDS: LLMProvider[] = (() => {
-  const ids: LLMProvider[] = [];
-  for (const root of Object.keys(PROVIDERS) as RootProvider[]) {
-    for (const plan of PROVIDERS[root].subscriptionPlans ?? []) {
-      ids.push(plan.id);
-    }
-  }
-  return ids;
+  return [];
 })();
 
 /** Provider IDs that appear in the API tab (excludes subscription plans and local providers). */
 export const API_PROVIDER_IDS: LLMProvider[] = (() => {
-  const subSet = new Set(SUBSCRIPTION_PROVIDER_IDS);
-  const localSet = new Set<LLMProvider>(["ollama"]);
-  return ALL_PROVIDERS.filter((p) => !subSet.has(p) && !localSet.has(p));
+  return ["openrouter"];
 })();
 
 /** Provider IDs that appear in the Local LLM tab. */
-export const LOCAL_PROVIDER_IDS: LLMProvider[] = ["ollama"];
+export const LOCAL_PROVIDER_IDS: LLMProvider[] = [];
 
 // ---------------------------------------------------------------------------
 // Known regions & secret keys

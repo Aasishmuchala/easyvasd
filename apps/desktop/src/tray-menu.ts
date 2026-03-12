@@ -25,20 +25,7 @@ const LABELS: Record<string, TrayLabels> = {
     restartGateway: "Restart Gateway",
     checkForUpdates: "Check for Updates",
     updateAvailable: "Update Available: v{{version}}",
-    quit: "Quit EasyClaw",
-  },
-  zh: {
-    state: {
-      running: "网关：运行中",
-      starting: "网关：启动中…",
-      stopping: "网关：停止中…",
-      stopped: "网关：已停止",
-    },
-    openPanel: "打开面板",
-    restartGateway: "重启网关",
-    checkForUpdates: "检查更新",
-    updateAvailable: "有新版本: v{{version}}",
-    quit: "退出 EasyClaw",
+    quit: "Quit NYRA",
   },
 };
 

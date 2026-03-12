@@ -82,12 +82,11 @@ export function App() {
     try {
       const settings = await fetchSettings();
       const provider = settings["llm-provider"];
-      // API keys are masked to "configured" by the server when present
-      const hasApiKey = provider
-        ? settings[`${provider}-api-key`] === "configured"
+      const hasApiKey = provider === "openrouter"
+        ? settings["openrouter-api-key"] === "configured"
         : false;
 
-      // Show onboarding until a provider with a valid API key is configured
+      // Show onboarding until OpenRouter is the active provider with a configured key.
       setShowOnboarding(!hasApiKey);
     } catch {
       setShowOnboarding(false);

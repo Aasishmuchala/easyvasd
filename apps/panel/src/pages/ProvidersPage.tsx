@@ -36,7 +36,7 @@ export function ProvidersPage() {
   async function loadData() {
     try {
       const keysList = await fetchProviderKeys();
-      setKeys(keysList);
+      setKeys(keysList.filter((key) => key.provider === "openrouter"));
       setError(null);
     } catch (err) {
       setError({ key: "providers.failedToLoad", detail: String(err) });

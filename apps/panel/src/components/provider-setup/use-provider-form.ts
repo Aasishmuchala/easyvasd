@@ -20,10 +20,10 @@ import {
 import type { ProviderPricing, LocalModelServer } from "../../api/index.js";
 
 export function useProviderForm(onSave: (provider: string) => void) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
-  const defaultProv = i18n.language === "zh" ? "zhipu-coding" : "gemini";
-  const [tab, setTab] = useState<"subscription" | "api" | "local" | "custom">("subscription");
+  const defaultProv = "openrouter";
+  const [tab, setTab] = useState<"subscription" | "api" | "local" | "custom">("api");
   const [provider, setProvider] = useState(defaultProv);
   // Custom provider state
   const [customName, setCustomName] = useState("");
@@ -86,7 +86,9 @@ export function useProviderForm(onSave: (provider: string) => void) {
         setPricingLoading(false);
       }
     })();
-    fetchProviderKeys().then((keys) => setExistingKeyCount(keys.length)).catch(() => {});
+    fetchProviderKeys()
+      .then((keys) => setExistingKeyCount(keys.filter((key) => key.provider === "openrouter").length))
+      .catch(() => {});
   }, []);
 
   // Auto-detect local servers when switching to local tab
@@ -157,11 +159,7 @@ export function useProviderForm(onSave: (provider: string) => void) {
       setInputModalities(["text"]);
       return;
     }
-    const prov = newTab === "local"
-      ? "ollama"
-      : newTab === "subscription"
-        ? (i18n.language === "zh" ? "zhipu-coding" : "gemini")
-        : (i18n.language === "zh" ? "zhipu" : "openai");
+    const prov = newTab === "local" ? "ollama" : "openrouter";
     handleProviderChange(prov);
     if (newTab === "local") {
       setBaseUrl("http://localhost:11434");
@@ -373,7 +371,7 @@ export function useProviderForm(onSave: (provider: string) => void) {
   }
 
   return {
-    t, i18n,
+    t,
     // Tab state
     tab, handleTabChange,
     // Provider state

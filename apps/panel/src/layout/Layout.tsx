@@ -11,7 +11,6 @@ import {
 import { formatError } from "@easyclaw/core";
 import type { UpdateInfo, UpdateDownloadStatus } from "../api/index.js";
 import { ThemeToggle } from "../components/ThemeToggle.js";
-import { LangToggle } from "../components/LangToggle.js";
 
 const SIDEBAR_MIN = 160;
 const SIDEBAR_MAX = 400;
@@ -428,18 +427,22 @@ export function Layout({
             </svg>
           </button>
           <h2 className="sidebar-brand">
-            <img src="/logo.png" alt="" className="sidebar-brand-logo" />
+            <span className="sidebar-brand-mark" aria-hidden="true">
+              NY
+            </span>
             {!collapsed && (
-              <>
+              <span className="sidebar-brand-copy">
+                <span className="sidebar-brand-eyebrow">Operator Console</span>
                 <span className="sidebar-brand-text">
                   {agentName && agentName !== "Assistant"
                     ? agentName
                     : t("common.brandName")}
                 </span>
+                <span className="sidebar-brand-subtitle">Private desktop automation with cost-aware model routing.</span>
                 {currentVersion && (
                   <span className="sidebar-version">v{currentVersion}</span>
                 )}
-              </>
+              </span>
             )}
           </h2>
           <ul className="nav-list">
@@ -465,7 +468,6 @@ export function Layout({
             className={`sidebar-bottom-actions${collapsed ? " sidebar-bottom-actions-collapsed" : ""}`}
           >
             <ThemeToggle />
-            <LangToggle />
           </div>
           {!collapsed && (
             <div
