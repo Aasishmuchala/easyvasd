@@ -489,7 +489,7 @@ async function waitForLocalCallback(params: {
             "<!doctype html><html><head><meta charset='utf-8'/></head>" +
               "<body><h2>Session expired</h2>" +
               "<p>This authorization link is from a previous attempt. " +
-              "Please go back to EasyClaw and click the login button again.</p></body></html>",
+              "Please go back to NYRA and click the login button again.</p></body></html>",
           );
           return;
         }
@@ -499,7 +499,7 @@ async function waitForLocalCallback(params: {
         res.end(
           "<!doctype html><html><head><meta charset='utf-8'/></head>" +
             "<body><h2>Gemini CLI OAuth complete</h2>" +
-            "<p>You can close this window and return to EasyClaw.</p></body></html>",
+            "<p>You can close this window and return to NYRA.</p></body></html>",
         );
 
         finish(undefined, { code, state });

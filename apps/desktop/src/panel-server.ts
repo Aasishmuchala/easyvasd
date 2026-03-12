@@ -80,12 +80,12 @@ function getSystemLocale(): "zh" | "en" {
 
 const PAIRING_MESSAGES = {
   zh: [
-    "💡 [EasyClaw] 您的配对请求已收到。",
+    "💡 [NYRA] 您的配对请求已收到。",
     "",
     "请前往管理面板 → 通道，选择要配对的通道并点击「白名单」完成配对。",
   ].join("\n"),
   en: [
-    "💡 [EasyClaw] Your pairing request has been received.",
+    "💡 [NYRA] Your pairing request has been received.",
     "",
     "Please go to the panel → Channels, find the channel you want to match and click the \"Whitelist\" button.",
   ].join("\n"),

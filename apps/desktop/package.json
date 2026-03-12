@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "main": "dist/main.cjs",
-  "author": "EasyClaw",
+  "author": "NYRA",
   "homepage": "https://www.easy-claw.com",
   "description": "Desktop runtime manager for OpenClaw",
   "scripts": {

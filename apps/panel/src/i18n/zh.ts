@@ -837,8 +837,8 @@ export default {
     },
     autoLaunch: {
       title: "启动",
-      toggle: "登录时自动启动 EasyClaw",
-      hint: "登录电脑时自动启动 EasyClaw。",
+      toggle: "登录时自动启动 NYRA",
+      hint: "登录电脑时自动启动 NYRA。",
       failedToSave: "保存启动设置失败：",
     },
     telemetry: {
@@ -875,13 +875,13 @@ export default {
     dataDir: {
       title: "数据目录",
       label: "OpenClaw 状态目录",
-      hint: "Agent 记忆、文档和技能的存储目录。修改后需重启 EasyClaw 生效。",
+      hint: "Agent 记忆、文档和技能的存储目录。修改后需重启 NYRA 生效。",
       default: "默认",
       custom: "自定义",
       current: "当前",
       change: "修改",
       reset: "恢复默认",
-      restartNotice: "请重启 EasyClaw 以使更改生效。",
+      restartNotice: "请重启 NYRA 以使更改生效。",
       failedToLoad: "加载数据目录设置失败：",
       failedToSave: "保存数据目录失败：",
       failedToReset: "重置数据目录失败：",

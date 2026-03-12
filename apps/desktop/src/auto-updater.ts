@@ -127,7 +127,7 @@ export function createAutoUpdater(deps: AutoUpdaterDeps) {
     });
     const isZh = deps.systemLocale === "zh";
     const notification = new Notification({
-      title: isZh ? "EasyClaw 有新版本" : "EasyClaw Update Available",
+      title: isZh ? "NYRA 有新版本" : "NYRA Update Available",
       body: isZh
         ? `新版本 v${info.version} 已发布，点击查看详情。`
         : `A new version v${info.version} is available. Click to download.`,
@@ -206,13 +206,13 @@ export function createAutoUpdater(deps: AutoUpdaterDeps) {
     // TODO: remove this block once Apple developer certificate is approved.
     if (process.platform === "darwin") {
       const file = latestUpdateInfo.files.find(f => f.url.endsWith(".dmg"));
-      const fileName = file?.url ?? `EasyClaw-${latestUpdateInfo.version}-universal.dmg`;
+      const fileName = file?.url ?? `NYRA-${latestUpdateInfo.version}-universal.dmg`;
       const downloadUrl = `${updateFeedUrl}/${fileName}`;
       log.info(`macOS: opening browser for update download: ${downloadUrl}`);
       shell.openExternal(downloadUrl);
       const isZh = deps.systemLocale === "zh";
       new Notification({
-        title: isZh ? "EasyClaw 更新" : "EasyClaw Update",
+        title: isZh ? "NYRA 更新" : "NYRA Update",
         body: isZh
           ? "已在浏览器中打开下载链接，下载完成后请手动安装。"
           : "Download opened in browser. Install the DMG after downloading.",
@@ -275,7 +275,7 @@ export function createAutoUpdater(deps: AutoUpdaterDeps) {
 
     const isZh = deps.systemLocale === "zh";
     new Notification({
-      title: isZh ? "EasyClaw 正在更新" : "EasyClaw Updating",
+      title: isZh ? "NYRA 正在更新" : "NYRA Updating",
       body: isZh
         ? "安装程序正在运行，完成后将自动启动。请勿手动打开应用。"
         : "The installer is running. The app will restart automatically.",

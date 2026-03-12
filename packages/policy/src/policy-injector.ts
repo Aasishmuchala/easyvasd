@@ -70,14 +70,14 @@ export function createPolicyInjector(
     if (hasPolicy) {
       log.info("Injecting compiled policy view into prependContext");
       blocks.push(
-        "--- EasyClaw Policy ---\n" + policyView + "\n--- End Policy ---",
+        "--- NYRA Policy ---\n" + policyView + "\n--- End Policy ---",
       );
     }
 
     if (hasGuards) {
       log.info(`Injecting ${guardDirectives.length} guard directive(s) into prependContext`);
       blocks.push(
-        "--- EasyClaw Guards (MUST enforce) ---\n" +
+        "--- NYRA Guards (MUST enforce) ---\n" +
           guardDirectives.join("\n") +
           "\n--- End Guards ---",
       );

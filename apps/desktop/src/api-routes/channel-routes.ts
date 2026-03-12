@@ -115,8 +115,8 @@ async function readAllAllowFromLists(channelId: string): Promise<string[]> {
 }
 
 const APPROVAL_MESSAGES = {
-  zh: "✅ [EasyClaw] 您的访问已获批准！现在可以开始和我对话了。",
-  en: "✅ [EasyClaw] Your access has been approved! You can start chatting now.",
+  zh: "✅ [NYRA] 您的访问已获批准！现在可以开始和我对话了。",
+  en: "✅ [NYRA] Your access has been approved! You can start chatting now.",
 };
 
 export const handleChannelRoutes: RouteHandler = async (req, res, url, pathname, ctx) => {
